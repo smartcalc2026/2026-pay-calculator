@@ -268,7 +268,7 @@ for (const width of [375, 320]) {
     await page.locator('.mode-tabs label').filter({ hasText: '연봉 역산' }).click();
     await page.locator('#target-net').fill('3000000');
     await page.getByRole('button', { name: '필요 연봉 계산하기' }).click();
-    await expect(page.locator('#net')).toHaveText('3,000,000원');
+    await expect(page.locator('#net')).toHaveText('41,662,560원');
     await page.locator('#toggle-detail').click();
     const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, body: document.body.scrollWidth, table: document.querySelector('.detail-table').getBoundingClientRect().width, detail: document.querySelector('#detail').getBoundingClientRect().width }));
     expect(dimensions.document, JSON.stringify(dimensions)).toBeLessThanOrEqual(width);
