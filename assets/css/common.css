@@ -13,11 +13,11 @@ select{display:block;width:100%;margin-top:7px;padding:12px 40px 12px 13px;borde
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 button:disabled{opacity:.65;cursor:wait}
 .primary{min-height:50px}
+.primary{margin-top:14px}
 .error{line-height:1.55;margin:12px 0}
+#error[hidden]{display:none!important}
 .help{line-height:1.55}
 .help{font-size:.9rem}
-#withholding-notice,#salary-mode-notice{position:relative;padding-left:1em}
-#withholding-notice::before,#salary-mode-notice::before{content:"•";position:absolute;left:0;font-weight:800}
 /* 카드 제목, 안내 소제목, 설명 문구의 크기를 단계별로 맞춥니다. */
 #input-title,#public-guidance-content>h2{font-size:1.35rem}
 .guidance-section h3,label{font-size:.93rem}
@@ -82,7 +82,7 @@ h1{word-break:keep-all}
 #calculator-card[data-calculation-mode="forward"]{background:#f7faff;border-color:#d8e3ef}
 #calculator-card[data-calculation-mode="reverse"]{background:#e8edf2;border-color:#b9c4d0}
 #calculator-card[data-calculation-mode="reverse"] input,
-#calculator-card[data-calculation-mode="reverse"] select{background-color:#fff}
+#calculator-card[data-calculation-mode="reverse"] select{background-color:#f1f3f5}
 @media(max-width:767px){
   html,body{background:#080b10;color:#edf2f7;color-scheme:dark}
   .card{background:#11161d;border-color:#2a3440;color:#edf2f7}
@@ -90,7 +90,7 @@ h1{word-break:keep-all}
   #calculator-card[data-calculation-mode="reverse"]{background:#303944;border-color:#626f7c}
   input,select{background:#1b232c;color:#f2f5f8;border-color:#3a4653}
   #calculator-card[data-calculation-mode="reverse"] input:not([type="radio"]),
-  #calculator-card[data-calculation-mode="reverse"] select{background-color:#fff;color:#17202a;border-color:#cbd5e1}
+  #calculator-card[data-calculation-mode="reverse"] select{background-color:#f1f3f5;color:#17202a;border-color:#cbd5e1}
   input:focus,select:focus{outline-color:#5ba8ef;border-color:#5ba8ef}
   .mode-tabs{background:#131b24;border-color:#4b5a68}
   .mode-tabs .choices label{background:#27323d;border-color:#536271;color:#d5dfe8}

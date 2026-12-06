@@ -118,7 +118,7 @@ console.log('All release regression tests passed.');
 const calculatorHtml=readProjectFile('salary/index.html');
 assert(!calculatorHtml.includes('<script src="../data/income-tax-2026.js"></script>'));
 assert(!calculatorHtml.includes('<script src="../data/payroll-rules-2026.js"></script>'));
-assert(calculatorHtml.includes('<script src="../data/tax-table-manifest.js?v=20261115-reverse-result1"></script>'));
+assert(calculatorHtml.includes('<script src="../data/tax-table-manifest.js?v=20261206-basis-guidance4"></script>'));
 assert(calculatorHtml.includes('id="result-title"'));
 
 // 고급 직접입력 ON: 입력한 기준은 해당 보험료 산정에 반영되고 다른 자동 산식은 유지

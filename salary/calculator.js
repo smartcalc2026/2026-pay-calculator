@@ -21,8 +21,7 @@
     return month;
   }
   function renderPublicGuidance(){
-    const notice=$("withholding-notice");
-    if(notice) notice.textContent=(CONFIG.display && CONFIG.display.fixedWithholdingNotice) || "원천징수 비율 100% 기준으로 산출합니다.";
+    const fixedNotice=(CONFIG.display && CONFIG.display.fixedWithholdingNotice) || "원천징수 비율 100% 기준으로 산출합니다.";
     const section=$("public-guidance"), content=$("public-guidance-content");
     const guidance=CONFIG.display && CONFIG.display.publicGuidance;
     if(!section || !content || !guidance || guidance.visible !== true) return;
@@ -38,9 +37,11 @@
       const list=document.createElement("ul");
       for(const row of visibleItems){
         const line=document.createElement("li");
+        if(typeof row.id === "string") line.id=row.id;
+        const text=row.id==="withholding-notice"?fixedNotice:row.text;
         if(typeof row.url === "string" && /^https:\/\//i.test(row.url)){
-          const link=document.createElement("a"); link.href=row.url; link.rel="noopener"; link.textContent=row.text; line.appendChild(link);
-        } else line.textContent=row.text;
+          const link=document.createElement("a"); link.href=row.url; link.rel="noopener"; link.textContent=text; line.appendChild(link);
+        } else line.textContent=text;
         list.appendChild(line);
       }
       subsection.appendChild(list); content.appendChild(subsection);
