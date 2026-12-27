@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 연봉 실수령액 계산기 | 월급 계산·연봉 역산</title>
+<meta name="description" content="2027년 기준으로 월급 또는 연봉의 예상 실수령액을 계산하고, 필요한 연봉을 역산합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://2026-pay-calculator.vercel.app/salary-2027/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://2026-pay-calculator.vercel.app/salary-2027/">
+<meta property="og:title" content="2027년 연봉 실수령액 계산기 | 월급 계산·연봉 역산">
+<meta property="og:description" content="2027년 기준으로 월급 또는 연봉의 예상 실수령액을 계산하고, 필요한 연봉을 역산합니다.">
+<!-- CSS·JavaScript·데이터 파일을 수정해 배포할 때 네 자산의 v 값도 함께 올립니다. -->
+<link rel="stylesheet" href="/assets/css/common.css?v=20261227-salary-2027-1">
+</head>
+<body>
+<main class="container">
+<header class="hero">
+<p class="eyebrow">PAYROLL CALCULATOR</p>
+<h1>2027년 연봉 실수령액 계산기</h1>
+<p>연봉이나 월급의 예상 실수령액을 계산하고, 원하는 실수령액에 필요한 연봉도 확인할 수 있습니다.</p>
+</header>
+<section id="calculator-card" class="card" aria-labelledby="input-title">
+<h2 id="input-title">급여 정보 입력</h2>
+<form id="salary-form" novalidate>
+<fieldset class="mode-fieldset mode-tabs" aria-label="계산 기능"><div class="choices"><label><input type="radio" name="calculation-mode" value="forward" checked> 월 실수령액</label><label><input type="radio" name="calculation-mode" value="reverse"> 연봉 역산</label></div></fieldset>
+<input id="month" type="hidden">
+<div class="grid">
+<label id="gross-mode-fieldset">급여 유형<select id="gross-mode"><option value="annual">연봉</option><option value="monthly" selected>월급</option></select></label>
+<label id="gross-input-group"><span id="gross-label">월급여(원)</span><input id="gross" class="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2,000,000" aria-label="월급여" required><span class="amount-readable" hidden></span><span id="salary-conversion-notice" class="conversion-notice" role="status" aria-live="polite" hidden></span></label>
+<label id="severance-fieldset">퇴직금<select id="severance-mode"><option value="separate" selected>퇴직금 별도</option><option value="included">연봉에 포함</option></select></label>
+<label id="target-input-group" hidden>목표 월 실수령액(원)<input id="target-net" class="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2,000,000" aria-label="목표 월 실수령액"><span class="amount-readable" hidden></span></label>
+<label>월 비과세액(원)<input id="nontax" class="amount-input" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="amount-readable" hidden></span></label>
+<label>공제대상가족 수 (본인 포함)<input id="dependents" type="number" inputmode="numeric" min="1" max="11" value="1" required></label>
+<label>8~20세 자녀 수<input id="children" type="number" inputmode="numeric" min="0" max="11" value="0" required></label>
+</div>
+<section id="advanced-insurance" hidden aria-label="고급 보험료 입력">
+<h3>고급 4대보험 산정 기준 입력</h3>
+<p class="help">운영 설정에서 기능을 활성화한 경우에만 표시됩니다. 직접입력은 선택한 항목의 산정 기준에만 반영됩니다.</p>
+<div class="grid">
+<label>국민연금 산정 방식<select id="pension-mode"><option value="auto">자동 계산</option><option value="manual">직접입력</option></select></label>
+<label>국민연금 기준소득월액(원)<input id="pension-base-manual" class="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="직접입력 시 입력"><span class="amount-readable" hidden></span></label>
+<label>건강보험 산정 방식<select id="health-mode"><option value="auto">자동 계산</option><option value="manual">직접입력</option></select></label>
+<label>건강보험 보수월액(원)<input id="health-base-manual" class="amount-input" type="text" inputmode="numeric" autocomplete="off" placeholder="직접입력 시 입력"><span class="amount-readable" hidden></span></label>
+</div></section>
+<input type="hidden" name="withholding" value="1">
+<p id="error" class="error" role="alert" hidden></p>
+<button type="submit" class="primary">실수령액 계산하기</button>
+</form>
+</section>
+<section id="result" class="card result" hidden aria-live="polite">
+<p id="result-eyebrow" class="eyebrow">ESTIMATED NET PAY</p><h2 id="result-title">예상 월실수령액</h2><output id="net" class="net">-</output>
+<div id="summary" class="summary"></div>
+<p id="reverse-result-note" class="help" hidden></p>
+<button id="toggle-detail" type="button" class="secondary" aria-expanded="false"><span class="detail-arrow" aria-hidden="true">▾</span> <span class="detail-button-label">계산 상세보기</span></button>
+<div id="detail" hidden></div>
+</section>
+<section id="public-guidance" class="card notes" hidden>
+<div id="public-guidance-content"></div>
+</section>
+</main>
+<script src="./data/tax-table-manifest.js?v=20261227-salary-2027-1"></script>
+<script src="./data/app-config.js?v=20261227-salary-2027-1"></script>
+<script src="./calculator.js?v=20261227-salary-2027-1"></script>
+</body>
+</html>

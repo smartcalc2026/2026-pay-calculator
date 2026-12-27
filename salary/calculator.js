@@ -14,10 +14,14 @@
     return `${year}-${month}`;
   }
   function updateCurrentPeriod(){
-    const month=currentKoreaMonth();
+    const liveMonth=currentKoreaMonth();
+    const year=Number(CONFIG.calculationYear)||Number(liveMonth.slice(0,4));
+    const liveYear=Number(liveMonth.slice(0,4));
+    const monthNumber=year>liveYear?"01":liveMonth.slice(5,7);
+    const month=`${year}-${monthNumber}`;
     $("month").value=month;
     const periodLabel=$("current-period");
-    if(periodLabel) periodLabel.textContent=`계산 기준: ${Number(month.slice(0,4))}년 ${Number(month.slice(5,7))}월 (한국 시간 기준)`;
+    if(periodLabel) periodLabel.textContent=`계산 기준: ${year}년 ${Number(monthNumber)}월 (한국 시간 기준)`;
     return month;
   }
   function renderPublicGuidance(){
@@ -25,7 +29,8 @@
     const section=$("public-guidance"), content=$("public-guidance-content");
     const guidance=CONFIG.display && CONFIG.display.publicGuidance;
     if(!section || !content || !guidance || guidance.visible !== true) return;
-    const visibleSections=(guidance.sections || []).filter(item=>item && item.visible === true);
+    const yearSections=guidance.yearSections && guidance.yearSections[String(Number(CONFIG.calculationYear))];
+    const visibleSections=(yearSections || guidance.sections || []).filter(item=>item && item.visible === true);
     if(!visibleSections.length) return;
     content.textContent="";
     const title=document.createElement("h2"); title.textContent=guidance.title || "계산 기준 및 안내"; content.appendChild(title);
@@ -93,7 +98,10 @@
     const key = `tax:${entry.id || entry.src}:${entry.from}:${entry.to}`;
     if (activeTaxKey === key && T) return T;
     T = await loadData(entry, "tax");
-    if (!T || !T.effectiveFrom || T.effectiveFrom < entry.from || T.effectiveFrom > entry.to) throw new Error("현재 월과 일치하는 세액표 자료를 불러오지 못했습니다.");
+    const sourceDateMatches=entry.sourceEffectiveFrom
+      ? T && T.effectiveFrom === entry.sourceEffectiveFrom
+      : T && T.effectiveFrom && T.effectiveFrom >= entry.from && T.effectiveFrom <= entry.to;
+    if (!sourceDateMatches) throw new Error("현재 월과 일치하는 세액표 자료를 불러오지 못했습니다.");
     activeTaxKey = key;
     return T;
   }
