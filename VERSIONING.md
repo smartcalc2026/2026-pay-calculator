@@ -3,7 +3,7 @@
 ## Canonical starting point
 
 - The approved 2026 source baseline is GitHub `origin/main` at `68dd5cd8808399e9336a04426a3a58e0b1d3eaf1`.
-- The 2027 work starts from that exact commit on branch `codex/salary-2027-split`.
+- The 2027-only review branch is `codex/salary-2027-only`, based on that exact commit.
 - Keep the approved 2026 screen and its default annual input at `/salary/`.
 - The 2027 calculator is a separate entry point at `/salary-2027/`; it has no public year selector and defaults to monthly pay and 2027 rules.
 
