@@ -5,6 +5,7 @@
  * SEO/표시 설정은 법정 요율과 분리하며, 설정 변경은 화면 기능에만 영향을 줍니다.
  */
 window.APP_CONFIG = {
+  calculationYear: 2026,
   features: {
     enableAdvancedInsuranceInput: false // 기본값 false. true일 때만 직접입력 기능 활성화
   },
