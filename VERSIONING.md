@@ -13,6 +13,9 @@
 
 Do not delete or replace the 2026 data files when updating 2027. Add later official periods as separate manifest entries with non-overlapping dates. Update `VERSIONING.md` with the starting commit and deployment URL whenever the version baseline changes.
 
-## Retirement plan
+## Blog visibility and hosting plan
 
-Keep `/salary/` as the 2026 calculator through its planned retirement in early March 2027. At retirement, change the root landing redirect to `/salary-2027/` and leave the 2026 files and route in the repository so they can be restored.
+- Publish the `/salary-2027/` calculator from the blog as soon as its preparation and review are complete. It may be made available before 2027 begins.
+- Keep the 2026 calculator's blog entry public until early 2027, then make that blog entry private.
+- Making the 2026 blog entry private does not retire the Vercel route. Keep `/salary/`, its source, and its 2026 data available unless a separate decision is made to remove or change the Vercel service.
+- Vercel service removal, route changes, and any root redirect change are separate work to review later. Do not infer them from the blog privacy change.
