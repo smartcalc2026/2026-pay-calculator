@@ -120,3 +120,46 @@ assert(css.includes('prefers-reduced-motion:reduce'));
 assert(css.includes('overflow-x:auto'));
 assert(html.includes('aria-expanded="false"'));
 console.log('C-stage error-state, detail accessibility and responsive-layout contract checks passed.');
+
+// 2027 분리 계산기는 월급 기본값과 2027 기준을 사용하고, 2026 자료도 복구용으로 보존해야 함.
+const salary2027Html = read('salary-2027/index.html');
+const salary2027ConfigCtx = { window: {} };
+vm.createContext(salary2027ConfigCtx);
+vm.runInContext(read('salary-2027/data/app-config.js'), salary2027ConfigCtx);
+const salary2027ManifestCtx = { window: {} };
+vm.createContext(salary2027ManifestCtx);
+vm.runInContext(read('salary-2027/data/tax-table-manifest.js'), salary2027ManifestCtx);
+const salary2027Config = salary2027ConfigCtx.window.APP_CONFIG;
+const salary2027Manifest = salary2027ManifestCtx.window.TAX_TABLE_MANIFEST;
+assert.strictEqual(salary2027Config.calculationYear, 2027);
+assert(salary2027Html.includes('<option value="monthly" selected>월급</option>'));
+assert(!/id="(?:calculation-year|year-selector)"/.test(salary2027Html));
+assert(salary2027Manifest.tables.some(entry => entry.year === 2026 && entry.from === '2026-01-01' && entry.to === '2026-12-31'));
+assert(salary2027Manifest.rules.some(entry => entry.year === 2026 && entry.from === '2026-01-01' && entry.to === '2026-12-31'));
+assert(salary2027Manifest.tables.some(entry => entry.year === 2027 && entry.sourceEffectiveFrom === '2026-01-01'));
+assert(salary2027Manifest.rules.some(entry => entry.year === 2027 && entry.to === '2027-06-30'));
+assert(fs.existsSync(path.join(root, 'salary-2027/data/income-tax-2026.js')));
+assert(fs.existsSync(path.join(root, 'salary-2027/data/payroll-rules-2026.js')));
+const restoredConfigCtx = { window: {} };
+vm.createContext(restoredConfigCtx);
+vm.runInContext(read('salary-2027/data/app-config.js').replace('calculationYear: 2027', 'calculationYear: 2026'), restoredConfigCtx);
+const restoredElements = {};
+const restoredElement = () => ({ hidden: true, value: '', textContent: '', innerHTML: '', disabled: false, placeholder: '', style: {}, classList: { add() {}, remove() {} }, setAttribute() {}, addEventListener() {}, appendChild() {}, querySelector() { return { textContent: '' }; }, parentElement: { querySelector() { return { textContent: '' }; } } });
+const restoredCtx = {
+  window: { APP_CONFIG: restoredConfigCtx.window.APP_CONFIG },
+  document: {
+    getElementById(id) { return restoredElements[id] || (restoredElements[id] = restoredElement()); },
+    querySelector() { return restoredElement(); }, querySelectorAll() { return []; }, createElement: restoredElement,
+    head: { appendChild() {} }
+  },
+  location: { origin: 'https://test.local' }, URL, Intl, console
+};
+vm.createContext(restoredCtx);
+vm.runInContext(read('salary-2027/data/payroll-rules-2026.js'), restoredCtx);
+vm.runInContext(read('salary-2027/data/income-tax-2026.js'), restoredCtx);
+let restoredCalculatorSrc = read('salary-2027/calculator.js');
+restoredCalculatorSrc = restoredCalculatorSrc.replace(/\n\}\)\(\);\s*$/, '\n  window.__test={calculate,validate};\n})();');
+vm.runInContext(restoredCalculatorSrc, restoredCtx);
+const restored2026Result = restoredCtx.window.__test.calculate({ month: '2026-10', gross: 4000000, nontax: 0, dependents: 1, children: 0, withholding: 1 });
+assert.strictEqual(restored2026Result.net, 3395760);
+console.log('2027 split, monthly default, and retained 2026 data checks passed.');

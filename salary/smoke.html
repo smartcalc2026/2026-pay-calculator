@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="연봉 실수령액 계산기 | 월급 계산·연봉 역산">
 <meta property="og:description" content="연봉 또는 월급으로 예상 실수령액을 계산하고, 원하는 월 실수령액에 필요한 연봉을 역산합니다.">
-<link rel="stylesheet" href="/assets/css/common.css?v=20261206-salary-path1">
+<link rel="stylesheet" href="/assets/css/common.css?v=20261227-version-split1">
 </head>
 <body>
 <main class="container">
@@ -56,9 +56,9 @@
 </section>
 <section id="public-guidance" class="card notes" hidden><div id="public-guidance-content"></div></section>
 </main>
-<script src="/data/tax-table-manifest.js?v=20261206-salary-path1"></script>
-<script src="/data/app-config.js?v=20261206-salary-path1"></script>
-<script src="/salary/calculator.js?v=20261206-salary-path1"></script>
+<script src="/data/tax-table-manifest.js?v=20261227-version-split1"></script>
+<script src="/data/app-config.js?v=20261227-version-split1"></script>
+<script src="/salary/calculator.js?v=20261227-version-split1"></script>
 <script>
 window.addEventListener('load',()=>{ const monthly=document.getElementById('gross-mode'); monthly.value='monthly'; monthly.dispatchEvent(new Event('change',{bubbles:true})); document.getElementById('gross').value='4,000,000'; document.getElementById('salary-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})); setTimeout(()=>{document.body.setAttribute('data-smoke-net',document.getElementById('net').textContent); document.body.setAttribute('data-smoke-error',document.getElementById('error').textContent);},2000); });
 </script>
