@@ -145,6 +145,8 @@ Windows 명령 프롬프트 또는 터미널에서 압축 해제한 프로젝트
 - 현재 배포 주소 기준으로 루트 페이지와 계산기 페이지에 title, description, viewport, robots, Open Graph 메타데이터 및 canonical URL을 설정했습니다. 같은 페이지에서 title, description, viewport, canonical이 중복되지 않도록 관리합니다.
 - canonical은 검색엔진에 대표 URL을 알려주는 메타데이터입니다. 현재 주소가 바뀌거나 독립 도메인을 연결하면 index.html과 salary/index.html의 canonical 및 og:url을 실제 공개 URL로 수정합니다. 확인되지 않은 도메인을 임의로 입력하지 마세요.
 - 네이버 블로그와 워드프레스에서는 https://2026-pay-calculator.vercel.app/salary/ 링크로 계산기를 열 수 있습니다. 워드프레스 페이지를 만들거나 iframe을 삽입할 필요는 없습니다.
+- `/salary-2027/`는 Vercel Routing Middleware가 네이버 블로그 `mysun_33`에서 온 Referer를 확인합니다. 출처가 없거나 다른 곳이면 `/access-denied.html`로 이동합니다. 이 검사는 편의 목적의 경로 제한이며, Referer는 위조될 수 있어 인증 수단이 아닙니다. 정적 계산기 코드와 데이터 자산은 계속 공개되므로 강한 접근 제한이 필요하면 서버 측 계정 인증이 필요합니다.
+- Vercel 프로젝트가 이 소스를 배포하도록 연결되어 있고 `package.json` 의존성이 설치되어야 `proxy.ts`가 동작합니다. 배포 후에는 네이버 글의 링크 클릭과 주소 직접 접속을 운영 주소에서 확인합니다. 블로그가 Referer를 전달하지 않으면 정상 클릭도 안내 페이지로 갈 수 있습니다.
 - 이 프로젝트에는 iframe, 애드센스 코드, 실제 광고 영역이 포함되어 있지 않습니다. 추후 다른 계산기를 추가할 때는 각 계산기의 독립 URL과 데이터/계산 엔진을 분리하는 방향을 권장합니다.
 
 10. 주요 오류 확인 방법

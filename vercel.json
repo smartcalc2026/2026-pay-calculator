@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "proxy": {
+    "entrypoint": "proxy.ts",
+    "matcher": [
+      "/salary-2027",
+      "/salary-2027/",
+      "/salary-2027/index.html"
+    ]
+  }
+}
